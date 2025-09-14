@@ -1,0 +1,64 @@
+POST http://localhost:3005/user/registration
+Content-Type:application/json
+
+{
+    "userName":"Balu",
+    "email":"balu@1234",
+    "password":"balu",
+    "role":"Member"
+}
+###
+POST http://localhost:3005/user/login
+Content-Type:application/json
+
+{
+    "password":"balu",
+    "email":"balu@1234"
+}
+###
+GET http://localhost:3005/users
+
+###
+POST http://localhost:3005/add/projects
+Content-Type:application/json
+
+{
+    "projectTitle":"E-commerce",
+    "projectStatus":"inComplete"
+}
+
+###
+GET http://localhost:3005/projects
+
+###
+POST http://localhost:3005/assign/projects
+Content-Type:application/json
+
+{
+    "projectId":1,
+    "assignments": [
+    { "userId": 2, "role": "frontend" },
+    { "userId": 4, "role": "backend" }
+  ],
+    "dueDate":"2025-12-09"
+}
+###
+GET http://localhost:3005/get/user
+Authorization:Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImJhbHVAMTIzNCIsImlkIjoyLCJyb2xlIjoiTWVtYmVyIiwiaWF0IjoxNzU3ODMwMDU2LCJleHAiOjE3NTc5MTY0NTZ9.Xu08lRwPu4cW0AN-_pOdhUQwSQV4fXISVHd9-0XeEIY
+###
+GET http://localhost:3005/get/tasks
+Authorization:Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImJhbHVAMTIzNCIsImlkIjoyLCJyb2xlIjoiTWVtYmVyIiwiaWF0IjoxNzU3ODMwMDU2LCJleHAiOjE3NTc5MTY0NTZ9.Xu08lRwPu4cW0AN-_pOdhUQwSQV4fXISVHd9-0XeEIY
+
+###
+PUT http://localhost:3005/update/project/3
+Content-Type:application/json
+
+{
+   
+    "projectTitle":"Restaurent"
+}
+###
+GET http://localhost:3005/get/project/3
+
+###
+DELETE http://localhost:3005/delete/task/3
